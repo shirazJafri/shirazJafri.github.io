@@ -1,0 +1,109 @@
+# Case studies. Source of truth for facts: ~/job-search/master/resume.tex
+# `featured: true` puts one on the homepage (in file order).
+# `metric` / `metric_label` are optional; only use real, checkable numbers.
+
+- slug: runtime-generator
+  featured: true
+  title: Generating embedded runtimes from hardware and behaviour models
+  org: Infineon
+  year: 2026
+  role: Software Engineer (internship → Master's thesis)
+  problem: Hand-writing the runtime layer for each new microcontroller is slow, and software can't be tested until the silicon exists.
+  approach: Built a platform-aware runtime generator driven by a hardware metamodel (XMC4500, XMC4700), wrapped unsafe Rust hardware access, and set up FPGA-based testing for in-development hardware. The thesis extends this with UML activity models lowered into executable, event-driven runtimes.
+  result: Generated software can be validated on FPGA before silicon is available. The thesis evaluation is in progress.
+  stack: [Rust, Model-driven engineering, UML, FPGA, XMC4000]
+
+- slug: sql-migrations
+  featured: true
+  title: PostgreSQL migrations, from hours to minutes
+  org: 10Pearls
+  year: 2023
+  role: Software Engineer
+  metric: "hours → min"
+  metric_label: migration runtime
+  problem: Large data-transfer migrations took hours to run.
+  approach: Profiled the slow scripts, added targeted indexes, rewrote expensive queries, and staged intermediate results in temporary tables.
+  result: Migration time dropped from hours to minutes.
+  stack: [PostgreSQL, SQL, Query tuning]
+
+- slug: invoice-financing
+  featured: true
+  title: Event-driven onboarding service on AWS
+  org: Personal project
+  year: 2025
+  role: Architect and sole developer
+  problem: An invoice-financing product needs to onboard businesses asynchronously while securely fetching and signing requests to external data providers.
+  approach: FastAPI service on ECS behind API Gateway. Background tasks publish to SQS, Lambda consumers fetch external data and write Glue-compatible output to S3. Secrets come from Secrets Manager, request signing uses KMS, and the schema evolves through Alembic migrations.
+  result: Onboarding runs asynchronously, with no long-lived credentials in the service.
+  stack: [FastAPI, AWS ECS, SQS, Lambda, KMS, S3, PostgreSQL]
+
+- slug: observability
+  featured: true
+  title: An observability portal for a cloud platform
+  org: anynines
+  year: 2024
+  role: Cloud Platform Engineer
+  problem: Metrics, alerts and history were spread across Prometheus, Alertmanager and Graphite, with no single entry point.
+  approach: Built and deployed an internal portal behind NGINX that brings the three systems together.
+  result: Monitoring coverage improved, and engineers had one place to start when checking platform health.
+  stack: [NGINX, Prometheus, Alertmanager, Graphite]
+
+- slug: kpi-events
+  title: Event-sourced SLA and capacity escalation
+  org: anynines
+  year: 2024
+  role: Cloud Platform Engineer
+  problem: SLA breaches and capacity anomalies showed up only when someone cross-checked Jira and Harvest by hand.
+  approach: Designed an event-sourcing model in Elixir that combines Jira and Harvest data and fires rule-based events.
+  result: Breaches and anomalies raise escalations automatically.
+  stack: [Elixir, Event sourcing, Jira API, Harvest API]
+
+- slug: release-automation
+  title: Deployment cleanup and release automation
+  org: anynines
+  year: 2024
+  role: Cloud Platform Engineer
+  problem: Stale deployments piled up across environments, and GitHub releases were cut by hand.
+  approach: Wrote Ruby automation and Concourse CI pipelines that clean up stale deployments and publish GitHub releases.
+  result: Less manual intervention and more reliable releases.
+  stack: [Ruby, Concourse CI, BOSH, GitHub]
+
+- slug: suno
+  title: SUNO, English to Pakistani Sign Language
+  org: Personal project
+  year: 2022
+  role: Co-developer and co-author
+  problem: Few tools translate English text or speech into Pakistani Sign Language (PSL).
+  approach: React Native app with a Flask backend and a custom English-to-PSL translation model informed by linguistic research, trained on a curated set of 1,000+ high-frequency words.
+  result: Translates text and audio into PSL videos. The research was presented at AEIT 2024 and ICIET 2024.
+  stack: [Python, NLP, Flask, React Native]
+
+- slug: country-comparison
+  title: Country comparison platform backend
+  org: Personal project
+  year: 2025
+  role: Backend engineer
+  problem: Country data lived in ad-hoc Google Sheets with no access control.
+  approach: Designed NestJS + PostgreSQL services with TypeORM, JWT auth with role-based access, Dockerized deployment, and migration scripts into a normalized schema. Added FastAPI endpoints for admin bulk edits.
+  result: Legacy spreadsheet data moved into a normalized, access-controlled API.
+  stack: [TypeScript, NestJS, PostgreSQL, FastAPI, Docker]
+
+- slug: pintos
+  title: Pintos operating system kernel
+  org: Saarland University
+  year: 2024
+  role: Course project
+  problem: Extend a teaching kernel into a working multi-process OS.
+  approach: Implemented thread scheduling and synchronization, system calls and user programs, paging and virtual memory, and file-system extensions.
+  result: A kernel that runs user programs with virtual memory and a writable file system.
+  stack: [C, x86, Kernel development]
+
+- slug: psx
+  title: PSX stock-price prediction
+  org: Sofcom
+  year: 2021
+  role: Machine Learning Engineer (Internship)
+  problem: Forecast next-day closing prices on the Pakistan Stock Exchange.
+  approach: Built preprocessing and feature engineering, trained models with pandas and scikit-learn, and integrated them into the production pipeline.
+  result: The model generated profitable trading signals.
+  stack: [Python, pandas, scikit-learn]

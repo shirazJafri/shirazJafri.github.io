@@ -1,12 +1,31 @@
-# Basic Information
+# Identity
 title: Shiraz Jafri
-position: Backend Engineer
-affiliation: Master Thesis @ Infineon Technologies
+position: Backend & Platform Engineer
+headline: I build backend services and platform tooling that stay fast and quiet in production.
+lede: >-
+  Python, Ruby, Elixir, Rust and PostgreSQL, on AWS and CI/CD. I've cut PostgreSQL migrations from hours to minutes,
+  built observability and release automation for a cloud platform, and I'm now generating embedded runtimes at Infineon.
+# Short status line shown in the hero and contact block. Edit as your situation changes.
+availability: MSc finishing Dec 2026 · open to backend and platform roles
+location: Nürnberg, Germany
 email: shirazJafri@outlook.com
+# Optional: link to a PDF CV. Leave empty to hide the CV button.
+cv_link: ""
 
-# Search Engine Optimization (SEO)
-keywords: backend engineering, software development, python, ruby, go, postgresql, aws, docker, cloud-native, microservices
-description: Backend Engineer with MSc in Computer Science from Saarland University, specializing in scalable systems and cloud-native development.
+# Proof shown under the hero (keep it to 3-4 facts that are true and checkable)
+proof:
+  - value: "4"
+    label: companies, from backend to embedded
+  - value: "hours → min"
+    label: SQL migration runtime at 10Pearls
+  - value: "2×"
+    label: Developer Incentive Award
+  - value: "Top 5"
+    label: BSc CS batch at IBA (grade 1.2)
+
+# SEO
+keywords: backend engineer, platform engineer, python, ruby, elixir, rust, fastapi, postgresql, aws, docker, ci/cd, observability
+description: Shiraz Jafri, backend and platform engineer (Python, Ruby, Elixir, Rust, PostgreSQL). Case studies, experience and contact.
 canonical: https://shirazjafri.github.io/
 
 # Links
@@ -14,15 +33,14 @@ github_link: https://github.com/shirazJafri
 linkedin: https://www.linkedin.com/in/shirazjafri/
 
 # Images
-avatar: ./assets/img/shiraz.jpeg
-favicon: ./assets/img/favicon.png
-favicon_dark: ./assets/img/favicon-dark.png
+avatar: /assets/img/shiraz.jpeg
+favicon: /assets/img/favicon.png
+favicon_dark: /assets/img/favicon-dark.png
 
 # Build settings
 markdown: kramdown
 permalink: pretty
 
-# Exclude from build
 exclude:
   - Gemfile
   - Gemfile.lock
@@ -32,5 +50,4 @@ exclude:
   - README_de.md
   - LICENSE
   - minimal-light.gemspec
-  - _includes/publications.md
-  - _includes/projects.md
+  - .idea

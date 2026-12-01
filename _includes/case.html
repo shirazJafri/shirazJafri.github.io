@@ -1,0 +1,25 @@
+{%- assign c = include.case -%}
+<article class="case" id="{{ c.slug }}">
+  <header class="case__head">
+    <p class="eyebrow">{{ c.org }} <span aria-hidden="true">·</span> {{ c.year }}</p>
+    {%- if c.metric %}
+    <p class="case__metric"><span class="mono">{{ c.metric }}</span> <span class="case__metric-label">{{ c.metric_label }}</span></p>
+    {%- endif %}
+  </header>
+  <h3 class="case__title">{{ c.title }}</h3>
+  <dl class="case__body">
+    <div><dt>Problem</dt><dd>{{ c.problem }}</dd></div>
+    <div><dt>Approach</dt><dd>{{ c.approach }}</dd></div>
+    <div><dt>Result</dt><dd>{{ c.result }}</dd></div>
+  </dl>
+  <footer class="case__foot">
+    <ul class="chips" aria-label="Stack">
+      {%- for s in c.stack %}<li>{{ s }}</li>{% endfor -%}
+    </ul>
+    {%- if c.links %}
+    <p class="case__links">
+      {%- for l in c.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} <span aria-hidden="true">↗</span></a>{% endfor -%}
+    </p>
+    {%- endif %}
+  </footer>
+</article>

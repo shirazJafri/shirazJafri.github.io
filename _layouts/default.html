@@ -2,92 +2,67 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ page.title | default: site.title }}</title>
-  <meta name="description" content="{{ site.description }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.url != "/" %}{{ page.title }} · {% endif %}{{ site.title }} — {{ site.position }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
   <meta name="keywords" content="{{ site.keywords }}">
-  <link rel="canonical" href="{{ site.canonical }}">
+  <link rel="canonical" href="{{ site.canonical | append: page.url | replace: '//', '/' | replace: 'https:/', 'https://' }}">
+  <meta property="og:title" content="{{ site.title }} — {{ site.position }}">
+  <meta property="og:description" content="{{ site.headline }}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{{ site.canonical }}{{ site.avatar | remove_first: '/' }}">
+  <meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="{{ site.favicon | relative_url }}" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" href="{{ site.favicon_dark | relative_url }}" media="(prefers-color-scheme: dark)">
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="{{ site.favicon | relative_url }}">
-
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
-
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-
-  <!-- Custom CSS -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 </head>
 <body>
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="nav-container">
-      <a href="{{ '/' | relative_url }}" class="nav-logo">{{ site.title }}</a>
-      <button class="nav-toggle" aria-label="Toggle navigation">
-        <span class="hamburger"></span>
-      </button>
-      <ul class="nav-menu">
-        <li class="nav-item">
-          <a href="{{ '/' | relative_url }}" class="nav-link {% if page.url == '/' %}active{% endif %}">Home</a>
-        </li>
-        <li class="nav-item">
-          <a href="{{ '/projects' | relative_url }}" class="nav-link {% if page.url contains 'projects' %}active{% endif %}">Projects</a>
-        </li>
-        <li class="nav-item">
-          <a href="{{ site.linkedin }}" class="nav-link" target="_blank">LinkedIn</a>
-        </li>
-      </ul>
-    </div>
-  </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Main Content -->
-  <main class="main-content">
+  <header class="site-head">
+    <div class="wrap site-head__in">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <span class="brand__dot" aria-hidden="true"></span>{{ site.title }}
+        <small>{{ site.position }}</small>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="{{ '/#work' | relative_url }}">Work</a>
+        <a href="{{ '/#experience' | relative_url }}">Experience</a>
+        <a href="{{ '/#contact' | relative_url }}" class="nav__cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
     {{ content }}
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-social">
-        {% if site.google_scholar %}
-        <a href="{{ site.google_scholar }}" target="_blank" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-        {% endif %}
-        {% if site.github_link %}
-        <a href="{{ site.github_link }}" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-        {% endif %}
-        {% if site.linkedin %}
-        <a href="{{ site.linkedin }}" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-        {% endif %}
-        {% if site.email %}
-        <a href="mailto:{{ site.email }}" title="Email"><i class="fas fa-envelope"></i></a>
-        {% endif %}
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="site-foot__cols">
+        <div>
+          <p class="foot-h">Elsewhere</p>
+          <a href="{{ site.github_link }}" rel="noopener">GitHub</a>
+          <a href="{{ site.linkedin }}" rel="noopener">LinkedIn</a>
+          <a href="mailto:{{ site.email }}">Email</a>
+        </div>
+        <div>
+          <p class="foot-h">On this site</p>
+          <a href="{{ '/#work' | relative_url }}">Selected work</a>
+          <a href="{{ '/projects/' | relative_url }}">All case studies</a>
+          <a href="{{ '/#experience' | relative_url }}">Experience</a>
+        </div>
       </div>
-      <p class="footer-text">&copy; {{ 'now' | date: "%Y" }} {{ site.title }}. All rights reserved.</p>
+      <div class="site-foot__base">
+        <span>© {{ 'now' | date: "%Y" }} {{ site.title }}</span>
+        <span>{{ site.location }}</span>
+      </div>
     </div>
   </footer>
-
-  <script>
-    // Mobile nav toggle
-    const navToggle = document.querySelector('.nav-toggle');
-    const navMenu = document.querySelector('.nav-menu');
-
-    navToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('active');
-      navToggle.classList.toggle('active');
-    });
-
-    // Close menu when clicking a link
-    document.querySelectorAll('.nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-        navToggle.classList.remove('active');
-      });
-    });
-  </script>
 </body>
 </html>

@@ -2,156 +2,114 @@
 layout: default
 title: Home
 ---
+{%- assign featured = site.data.work | where: "featured", true -%}
 
-<section class="hero">
-  <div class="hero-container">
-    <div class="hero-left">
-      <div class="hero-image">
-        <img src="{{ site.avatar | relative_url }}" alt="{{ site.title }}" class="hero-avatar">
-      </div>
-      <div class="hero-content">
-        <h1 class="hero-name">{{ site.title }}</h1>
-        <p class="hero-title">{{ site.position }}</p>
-        <p class="hero-affiliation">
-          <a href="https://www.infineon.com/" target="_blank">{{ site.affiliation }}</a>
-        </p>
-        <div class="hero-social">
-          {% if site.github_link %}
-          <a href="{{ site.github_link }}" class="social-link" target="_blank" title="GitHub">
-            <i class="fab fa-github"></i>
-          </a>
-          {% endif %}
-          {% if site.linkedin %}
-          <a href="{{ site.linkedin }}" class="social-link" target="_blank" title="LinkedIn">
-            <i class="fab fa-linkedin-in"></i>
-          </a>
-          {% endif %}
-          <a href="mailto:{{ site.email }}" class="social-link" title="Email">
-            <i class="fas fa-envelope"></i>
-          </a>
-        </div>
-        <div class="about-text">
-          <p>I am a Backend Engineer with an MSc in Computer Science from <a href="https://www.uni-saarland.de/" target="_blank">Saarland University</a>, and I enjoy solving problems by building reliable, scalable systems.</p>
-          <p>Currently working on my Master's thesis at <a href="https://www.infineon.com/" target="_blank">Infineon Technologies</a>. Previously, I worked at <a href="https://www.anynines.com/" target="_blank">anynines</a> as a Cloud Platform Engineer, and at <a href="https://10pearls.com/" target="_blank">10Pearls</a> as a Software Engineer.</p>
-        </div>
+<section class="wrap hero" aria-labelledby="hero-title">
+  <div class="hero__main">
+    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>{{ site.availability }}</p>
+    <h1 id="hero-title">{{ site.headline }}</h1>
+    <p class="lede">{{ site.lede }}</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
+      <a class="btn btn--ghost" href="mailto:{{ site.email }}">Email me</a>
+      {%- if site.cv_link != "" %}
+      <a class="btn btn--ghost" href="{{ site.cv_link }}">CV <span aria-hidden="true">↗</span></a>
+      {%- endif %}
+    </div>
+  </div>
+
+  <aside class="card hero__card" aria-label="About">
+    <div class="hero__id">
+      <img src="{{ site.avatar | relative_url }}" alt="Portrait of {{ site.title }}" width="64" height="64" loading="eager">
+      <div>
+        <p class="hero__name">{{ site.title }}</p>
+        <p class="muted small">{{ site.position }}</p>
       </div>
     </div>
+    {%- assign now = site.data.experience | first %}
+    <dl class="kv">
+      <div><dt>Now</dt><dd>Master's thesis, <a href="{{ now.url }}" rel="noopener">{{ now.org }}</a>: embedded runtime generation</dd></div>
+      <div><dt>Before</dt><dd>Platform at anynines, backend at 10Pearls</dd></div>
+      <div><dt>Based</dt><dd>{{ site.location }}</dd></div>
+    </dl>
+    <div class="social">
+      <a href="{{ site.github_link }}" rel="noopener" aria-label="GitHub">{% include icon.html name="github" %}</a>
+      <a href="{{ site.linkedin }}" rel="noopener" aria-label="LinkedIn">{% include icon.html name="linkedin" %}</a>
+      <a href="mailto:{{ site.email }}" aria-label="Email {{ site.email }}">{% include icon.html name="mail" %}</a>
+    </div>
+  </aside>
+</section>
 
-    <div class="hero-right">
-      <div class="news-section">
-        <h2 class="section-title">Timeline</h2>
-        <div class="news-list-scroll">
-          <div class="news-item">
-            <span class="news-date">Jan 2026</span>
-            <p class="news-content">Started Master's thesis at <a href="https://www.infineon.com/" target="_blank">Infineon Technologies</a>.</p>
-          </div>
-          <div class="news-item">
-            <span class="news-date">Nov 2023</span>
-            <p class="news-content">Joined <a href="https://www.anynines.com/" target="_blank">anynines</a> as Cloud Platform Engineer.</p>
-          </div>
-          <div class="news-item">
-            <span class="news-date">Oct 2023</span>
-            <p class="news-content">Started MSc Computer Science at <a href="https://www.uni-saarland.de/" target="_blank">Saarland University</a>.</p>
-          </div>
-          <div class="news-item">
-            <span class="news-date">Jan 2023</span>
-            <p class="news-content">Promoted to Software Engineer at <a href="https://10pearls.com/" target="_blank">10Pearls</a>.</p>
-          </div>
-          <div class="news-item">
-            <span class="news-date">Jun 2022</span>
-            <p class="news-content">Graduated from <a href="https://iba.edu.pk/" target="_blank">IBA</a> and joined 10Pearls.</p>
-          </div>
-          <div class="news-item">
-            <span class="news-date">Jun 2021</span>
-            <p class="news-content">Started as ML Engineer at Sofcom, built stock prediction models.</p>
-          </div>
-        </div>
+<section class="wrap proof" aria-label="At a glance">
+  <ul>
+    {%- for p in site.proof %}
+    <li><span class="proof__v">{{ p.value }}</span><span class="proof__l">{{ p.label }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="wrap section" id="work" aria-labelledby="work-title">
+  <div class="section__head">
+    <p class="eyebrow">01 · Selected work</p>
+    <h2 id="work-title">Problems I've solved, and what changed afterwards</h2>
+  </div>
+  <div class="cases">
+    {%- for c in featured %}{% include case.html case=c %}{% endfor %}
+  </div>
+  <p class="section__more"><a href="{{ '/projects/' | relative_url }}">All {{ site.data.work | size }} case studies <span aria-hidden="true">→</span></a></p>
+</section>
+
+<section class="wrap section" id="experience" aria-labelledby="exp-title">
+  <div class="section__head">
+    <p class="eyebrow">02 · Experience</p>
+    <h2 id="exp-title">Where I've shipped</h2>
+  </div>
+  <ol class="ledger">
+    {%- for e in site.data.experience %}
+    <li class="ledger__row">
+      <p class="ledger__date mono">{{ e.dates }}</p>
+      <div>
+        <h3>{{ e.role }} <span class="muted">·</span> {% if e.url %}<a href="{{ e.url }}" rel="noopener">{{ e.org }}</a>{% else %}{{ e.org }}{% endif %}</h3>
+        <p>{{ e.note }}</p>
       </div>
+      <p class="ledger__place mono">{{ e.place }}</p>
+    </li>
+    {%- endfor %}
+  </ol>
+
+  <div class="split">
+    <div>
+      <h3 class="sub-h">Education</h3>
+      <ul class="plain">
+        {%- for ed in site.data.education %}
+        <li><strong>{{ ed.degree }}</strong>, <a href="{{ ed.url }}" rel="noopener">{{ ed.school }}</a> <span class="mono muted small">{{ ed.dates }}</span><br><span class="muted">{{ ed.note }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div>
+      <h3 class="sub-h">Toolkit</h3>
+      <dl class="kv kv--wide">
+        <div><dt>Languages</dt><dd>Python, Ruby, Elixir, TypeScript, Go, Rust, SQL, Bash</dd></div>
+        <div><dt>Frameworks</dt><dd>FastAPI, Flask, NestJS, Odoo, Ecto, SQLModel, Pydantic</dd></div>
+        <div><dt>Cloud &amp; ops</dt><dd>AWS (ECS, API Gateway, Lambda, SQS, S3, KMS, Glue), Docker, Concourse CI, BOSH, Linux</dd></div>
+        <div><dt>Data</dt><dd>PostgreSQL, MongoDB, query tuning, migrations</dd></div>
+        <div><dt>Observability</dt><dd>Prometheus, Alertmanager, Graphite</dd></div>
+        <div><dt>Spoken</dt><dd>English (C2), German (B1, improving)</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<section class="home-main">
-  <div class="home-main-container">
-    <!-- Experience Section -->
-    <div class="content-section">
-      <h2 class="section-title">Experience</h2>
-      <div class="exp-edu-list">
-        <div class="exp-edu-card">
-          <div class="exp-edu-header">
-            <h3 class="exp-edu-title">Master Thesis</h3>
-            <span class="exp-edu-date">Jan 2026 - Present</span>
-          </div>
-          <p class="exp-edu-org"><a href="https://www.infineon.com/" target="_blank">Infineon Technologies</a>, Neubiberg, Germany</p>
-          <p class="exp-edu-desc">Working on my Master's thesis in collaboration with Infineon Technologies.</p>
-        </div>
-        <div class="exp-edu-card">
-          <div class="exp-edu-header">
-            <h3 class="exp-edu-title">Cloud Platform Engineer</h3>
-            <span class="exp-edu-date">Nov 2023 - Oct 2025</span>
-          </div>
-          <p class="exp-edu-org"><a href="https://www.anynines.com/" target="_blank">anynines</a>, Saarbrücken, Germany</p>
-          <p class="exp-edu-desc">Automated deployment cleanup, migrated Redis to Valkey in Go, optimized Dockerfiles with multi-stage builds, and streamlined CI/CD with Concourse. Built monitoring portal integrating Prometheus, Alertmanager, and Graphite.</p>
-        </div>
-        <div class="exp-edu-card">
-          <div class="exp-edu-header">
-            <h3 class="exp-edu-title">Software Engineer</h3>
-            <span class="exp-edu-date">Jun 2022 - Oct 2023</span>
-          </div>
-          <p class="exp-edu-org"><a href="https://10pearls.com/" target="_blank">10Pearls</a>, Karachi, Pakistan</p>
-          <p class="exp-edu-desc">Optimized SQL migrations reducing execution from hours to minutes. Resolved AWS gateway timeouts, developed REST APIs in Flask, and extended Odoo CRM features. Twice recognized with Developer Incentive Award.</p>
-        </div>
-        <div class="exp-edu-card">
-          <div class="exp-edu-header">
-            <h3 class="exp-edu-title">Machine Learning Engineer</h3>
-            <span class="exp-edu-date">Jun 2021 - Feb 2022</span>
-          </div>
-          <p class="exp-edu-org"><a href="#">Sofcom</a>, Karachi, Pakistan</p>
-          <p class="exp-edu-desc">Built predictive models for PSX stock prices using Python, pandas, and scikit-learn. Conducted data preprocessing, feature engineering, and model evaluation for production deployment.</p>
-        </div>
-      </div>
+<section class="wrap" id="contact" aria-labelledby="contact-title">
+  <div class="cta">
+    <div>
+      <p class="eyebrow eyebrow--on-ink">03 · Contact</p>
+      <h2 id="contact-title">Need someone to own a backend or platform problem?</h2>
+      <p>{{ site.availability }}. Email is the fastest way to reach me.</p>
     </div>
-
-    <!-- Education Section -->
-    <div class="content-section">
-      <h2 class="section-title">Education</h2>
-      <div class="exp-edu-list">
-        <div class="exp-edu-card">
-          <div class="exp-edu-header">
-            <h3 class="exp-edu-title">MSc Computer Science</h3>
-            <span class="exp-edu-date">Oct 2023 - Present</span>
-          </div>
-          <p class="exp-edu-org"><a href="https://www.uni-saarland.de/" target="_blank">Saarland University</a>, Germany</p>
-          <p class="exp-edu-desc">Focus on software systems and distributed computing. Currently working on Master's thesis at Infineon Technologies.</p>
-        </div>
-        <div class="exp-edu-card">
-          <div class="exp-edu-header">
-            <h3 class="exp-edu-title">BSc Computer Science</h3>
-            <span class="exp-edu-date">2018 - 2022</span>
-          </div>
-          <p class="exp-edu-org"><a href="https://iba.edu.pk/" target="_blank">Institute of Business Administration (IBA)</a>, Pakistan</p>
-          <p class="exp-edu-desc">Dean's List honoree. Recipient of SEEF Scholarship. Strong foundation in software engineering, databases, and algorithms.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Technical Focus -->
-    <div class="content-section">
-      <h2 class="section-title">Technical Focus</h2>
-      <div class="interests-grid">
-        <div class="interest-card">
-          <h3 class="interest-title">Backend Engineering</h3>
-          <p class="interest-desc">Python, Ruby, Go, Elixir, Flask. Building reliable APIs and scalable backend services.</p>
-        </div>
-        <div class="interest-card">
-          <h3 class="interest-title">Cloud & DevOps</h3>
-          <p class="interest-desc">AWS, Docker, Concourse CI, microservices architecture, and infrastructure automation.</p>
-        </div>
-        <div class="interest-card">
-          <h3 class="interest-title">Data Systems</h3>
-          <p class="interest-desc">PostgreSQL, SQL optimization, data migrations, and database performance tuning.</p>
-        </div>
-      </div>
+    <div class="cta__actions">
+      <a class="btn btn--light" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a class="btn btn--outline-light" href="{{ site.linkedin }}" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
